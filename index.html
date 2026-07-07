@@ -405,6 +405,13 @@
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
+        <filter id="fwGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="1.6" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
       </defs>
 
       <rect x="0" y="0" width="1200" height="800" fill="url(#sky)"/>
@@ -417,6 +424,9 @@
 
       <!-- 별 (JS로 채움) -->
       <g id="stars"></g>
+
+      <!-- 불꽃놀이 (JS로 채움, 성 뒤 하늘에서 터짐) -->
+      <g id="fireworks" filter="url(#fwGlow)"></g>
 
       <!-- 마법의 성 -->
       <g filter="url(#castleGlow)">
@@ -514,6 +524,70 @@
         c.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
         starsEl.appendChild(c);
       }
+    })();
+
+    // ── 불꽃놀이 애니메이션 ──
+    (function () {
+      var fw = document.getElementById('fireworks');
+      if (!fw) return;
+      // 접근성: 모션 최소화 설정 시 불꽃 생략
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      var COLORS = ['#ffd27a', '#ff8fb0', '#8fd4ff', '#c8a6ff', '#ffffff', '#a6ffcf'];
+      var particles = [];
+
+      // 하나의 폭죽 터뜨리기 (성 위쪽 하늘)
+      function burst() {
+        var cx = 340 + Math.random() * 520;   // x: 340~860
+        var cy = 110 + Math.random() * 180;    // y: 110~290 (성 위 하늘)
+        var color = COLORS[(Math.random() * COLORS.length) | 0];
+        var n = 20 + (Math.random() * 14 | 0);
+        var power = 2.2 + Math.random() * 1.4;
+        for (var i = 0; i < n; i++) {
+          var ang = (Math.PI * 2 * i) / n + Math.random() * 0.25;
+          var v = power * (0.55 + Math.random() * 0.6);
+          var c = document.createElementNS(SVG_NS, 'circle');
+          c.setAttribute('r', (1.4 + Math.random() * 1.6).toFixed(1));
+          c.setAttribute('fill', color);
+          fw.appendChild(c);
+          particles.push({
+            el: c, x: cx, y: cy,
+            vx: Math.cos(ang) * v, vy: Math.sin(ang) * v,
+            life: 1
+          });
+        }
+      }
+
+      // 매 프레임 갱신 (퍼짐 + 중력 + 감쇠 + 페이드아웃)
+      function tick() {
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.028;   // 중력
+          p.vx *= 0.99;    // 공기 저항
+          p.vy *= 0.99;
+          p.life -= 0.012;
+          if (p.life <= 0) {
+            fw.removeChild(p.el);
+            particles.splice(i, 1);
+            continue;
+          }
+          p.el.setAttribute('cx', p.x.toFixed(1));
+          p.el.setAttribute('cy', p.y.toFixed(1));
+          p.el.setAttribute('opacity', Math.max(0, p.life).toFixed(2));
+        }
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+      burst();
+      // 1~2개씩 번갈아 가며 계속 터뜨리기
+      setInterval(function () {
+        burst();
+        if (Math.random() < 0.4) setTimeout(burst, 350);
+      }, 1500);
     })();
 
     // ── 카테고리 정의 (표시 순서 + 아이콘) ──
