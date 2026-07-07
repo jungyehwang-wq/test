@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>페이지 제목 · Apple-style Template</title>
+
+  <!-- Apple-style 공용 테마 -->
+  <link rel="stylesheet" href="apple-theme.css" />
+  <!-- 비(非)Apple 기기용 폰트 (Apple 기기는 system-ui가 실제 SF Pro로 해석) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== 글로벌 내비게이션 (얇은 검정 바) ===== -->
+  <nav class="global-nav">
+    <a href="#"> Brand</a>
+    <a href="#">Store</a>
+    <a href="#">Product</a>
+    <a href="#">Support</a>
+    <span class="spacer"></span>
+    <a href="#">🔍</a>
+    <a href="#">🛍️</a>
+  </nav>
+
+  <!-- ===== 서브 내비 (프로스티드 글래스) ===== -->
+  <div class="sub-nav">
+    <span class="brand">Product</span>
+    <span class="spacer"></span>
+    <div class="links">
+      <a href="#">Overview</a>
+      <a href="#">Specs</a>
+      <a href="#">Compare</a>
+    </div>
+    <a class="btn btn-primary" href="#">Buy</a>
+  </div>
+
+  <!-- ===== 1) 라이트 히어로 타일 ===== -->
+  <section class="tile tile--light">
+    <h1 class="t-hero">제품 이름</h1>
+    <p class="t-lead">한 줄로 끝내는 강력한 태그라인.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Buy</a>
+      <a class="btn btn-secondary" href="#">Learn more</a>
+    </div>
+    <div class="product-mock">📱</div>
+  </section>
+
+  <!-- ===== 2) 다크 제품 타일 (색 변화가 곧 구분선) ===== -->
+  <section class="tile tile--dark">
+    <h2 class="t-display-lg on-dark">두 번째 제품</h2>
+    <p class="t-lead muted-dark">어두운 타일 위에서는 링크가 <a href="#">스카이 블루</a>로 바뀝니다.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Buy</a>
+      <a class="btn btn-secondary" href="#" style="color:#2997ff;border-color:#2997ff;">Learn more</a>
+    </div>
+    <div class="product-mock" style="background:#3a3a3c;">⌚</div>
+  </section>
+
+  <!-- ===== 3) 파치먼트 타일 (흰 타일 두 개 사이 리듬) ===== -->
+  <section class="tile tile--parchment">
+    <h2 class="t-display-lg">세 번째 제품</h2>
+    <p class="t-lead">파치먼트(#f5f5f7)는 흰색과 미묘하게 달라 리듬을 만듭니다.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Buy</a>
+      <a class="btn btn-secondary" href="#">Learn more</a>
+    </div>
+    <div class="product-mock">🎧</div>
+  </section>
+
+  <!-- ===== 4) 유틸리티 카드 그리드 (스토어) ===== -->
+  <section class="tile tile--light" style="padding-bottom:0;">
+    <h2 class="t-display-md">둘러보기</h2>
+  </section>
+  <div class="grid">
+    <div class="store-card">
+      <div class="thumb">📱</div>
+      <div class="name">iPhone</div>
+      <div class="price">₩1,550,000부터</div>
+      <a href="#">더 알아보기 ›</a>
+    </div>
+    <div class="store-card">
+      <div class="thumb">💻</div>
+      <div class="name">MacBook</div>
+      <div class="price">₩1,890,000부터</div>
+      <a href="#">더 알아보기 ›</a>
+    </div>
+    <div class="store-card">
+      <div class="thumb">⌚</div>
+      <div class="name">Watch</div>
+      <div class="price">₩599,000부터</div>
+      <a href="#">더 알아보기 ›</a>
+    </div>
+    <div class="store-card">
+      <div class="thumb">🎧</div>
+      <div class="name">AirPods</div>
+      <div class="price">₩359,000부터</div>
+      <a href="#">더 알아보기 ›</a>
+    </div>
+  </div>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="cols">
+      <div>
+        <h4>제품</h4>
+        <ul>
+          <li><a href="#">개요</a></li>
+          <li><a href="#">사양</a></li>
+          <li><a href="#">비교하기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>스토어</h4>
+        <ul>
+          <li><a href="#">구입하기</a></li>
+          <li><a href="#">주문 조회</a></li>
+          <li><a href="#">환불</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>지원</h4>
+        <ul>
+          <li><a href="#">고객지원</a></li>
+          <li><a href="#">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">Copyright © 2026. 모든 텍스트는 예시입니다. 실제 콘텐츠로 교체하세요.</div>
+  </footer>
+
+</body>
+</html>

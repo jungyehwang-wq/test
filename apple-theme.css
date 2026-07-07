@@ -1,0 +1,320 @@
+/* =============================================================
+   Apple-style Design System  ·  apple-theme.css
+   Reusable tokens + components. Link this from any HTML/slide file:
+     <link rel="stylesheet" href="apple-theme.css">
+   Font fidelity: system-ui/-apple-system resolves to real SF Pro on
+   Apple devices; Inter (Google Fonts) is the off-system substitute.
+   Add in <head> for non-Apple platforms:
+     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+   ============================================================= */
+
+:root {
+  /* ---- Brand & Accent ---- */
+  --primary: #0066cc;          /* Action Blue — the single interactive color */
+  --primary-focus: #0071e3;    /* focus ring */
+  --primary-on-dark: #2997ff;  /* Sky Link Blue — links on dark tiles */
+
+  /* ---- Surface ---- */
+  --canvas: #ffffff;
+  --parchment: #f5f5f7;        /* signature off-white */
+  --pearl: #fafafc;            /* ghost-button fill */
+  --tile-1: #272729;           /* primary dark tile */
+  --tile-2: #2a2a2c;           /* micro-step lighter */
+  --tile-3: #252527;           /* micro-step darker */
+  --black: #000000;            /* global nav / video void */
+  --chip-translucent: rgba(210, 210, 215, 0.64);
+
+  /* ---- Text ---- */
+  --ink: #1d1d1f;              /* headlines + body on light */
+  --on-dark: #ffffff;          /* text on dark tiles */
+  --body-muted: #cccccc;       /* secondary copy on dark */
+  --ink-80: #333333;           /* body on pearl surface */
+  --ink-48: #7a7a7a;           /* disabled / fine-print */
+
+  /* ---- Hairlines ---- */
+  --divider-soft: #f0f0f0;
+  --hairline: #e0e0e0;
+
+  /* ---- The one and only shadow (product renders only) ---- */
+  --product-shadow: 3px 5px 30px rgba(0, 0, 0, 0.22);
+
+  /* ---- Radius scale ---- */
+  --r-xs: 5px;
+  --r-sm: 8px;
+  --r-md: 11px;
+  --r-lg: 18px;
+  --r-pill: 9999px;
+
+  /* ---- Spacing (8px base) ---- */
+  --s-xxs: 4px;
+  --s-xs: 8px;
+  --s-sm: 12px;
+  --s-md: 17px;
+  --s-lg: 24px;
+  --s-xl: 32px;
+  --s-xxl: 48px;
+  --s-section: 80px;
+
+  /* ---- Type families ---- */
+  --font-display: "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  --font-text: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+}
+
+/* ============================= Base ============================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+body {
+  font-family: var(--font-text);
+  font-size: 17px;              /* Apple runs body at 17px, not 16px */
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  color: var(--ink);
+  background: var(--canvas);
+  font-feature-settings: "ss03"; /* Inter → SF-like rounded 'a' */
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; display: block; }
+
+/* ========================= Typography ==========================
+   Ladder is 300 / 400 / 600 / 700 — weight 500 is deliberately absent.
+   Display sizes carry negative tracking for the "Apple tight" feel. */
+.t-hero        { font-family: var(--font-display); font-size: 56px; font-weight: 600; line-height: 1.07; letter-spacing: -0.28px; }
+.t-display-lg  { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1.10; letter-spacing: 0; }
+.t-display-md  { font-family: var(--font-text);    font-size: 34px; font-weight: 600; line-height: 1.47; letter-spacing: -0.374px; }
+.t-lead        { font-family: var(--font-display); font-size: 28px; font-weight: 400; line-height: 1.14; letter-spacing: 0.196px; }
+.t-lead-airy   { font-family: var(--font-display); font-size: 24px; font-weight: 300; line-height: 1.50; letter-spacing: 0; }
+.t-tagline     { font-family: var(--font-text);    font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; }
+.t-body-strong { font-family: var(--font-text);    font-size: 17px; font-weight: 600; line-height: 1.24; letter-spacing: -0.374px; }
+.t-body        { font-family: var(--font-text);    font-size: 17px; font-weight: 400; line-height: 1.47; letter-spacing: -0.374px; }
+.t-caption     { font-family: var(--font-text);    font-size: 14px; font-weight: 400; line-height: 1.43; letter-spacing: -0.224px; }
+.t-caption-strong { font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1.29; letter-spacing: -0.224px; }
+.t-fine        { font-family: var(--font-text);    font-size: 12px; font-weight: 400; line-height: 1.0;  letter-spacing: -0.12px; }
+.t-legal       { font-family: var(--font-text);    font-size: 10px; font-weight: 400; line-height: 1.3;  letter-spacing: -0.08px; }
+
+/* On dark tiles, muted secondary copy */
+.on-dark { color: var(--on-dark); }
+.muted-dark { color: var(--body-muted); }
+.link-on-dark { color: var(--primary-on-dark); }
+
+/* ========================== Buttons ============================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-text);
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.1s ease;
+  user-select: none;
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: scale(0.95); }              /* system-wide micro-interaction */
+.btn:focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 3px; }
+
+/* Primary blue pill */
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  font-size: 17px; font-weight: 400; letter-spacing: -0.374px;
+  border-radius: var(--r-pill);
+  padding: 11px 22px;
+}
+/* Ghost pill (second CTA) */
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  font-size: 17px; font-weight: 400; letter-spacing: -0.374px;
+  border-radius: var(--r-pill);
+  padding: 10px 22px;
+}
+/* Dark utility rect (nav: Sign In / Bag) */
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px; font-weight: 400; letter-spacing: -0.224px;
+  border-radius: var(--r-sm);
+  padding: 8px 15px;
+}
+/* Pearl capsule (product-card secondary) */
+.btn-pearl {
+  background: var(--pearl);
+  color: var(--ink-80);
+  border: 3px solid var(--divider-soft);
+  font-size: 14px; font-weight: 400; letter-spacing: -0.224px;
+  border-radius: var(--r-md);
+  padding: 8px 14px;
+}
+/* Large store-hero CTA (rare weight 300) */
+.btn-lg {
+  background: var(--primary);
+  color: #fff;
+  font-size: 18px; font-weight: 300;
+  border-radius: var(--r-pill);
+  padding: 14px 28px;
+}
+/* Circular control chip over photography */
+.btn-circle {
+  width: 44px; height: 44px;
+  background: var(--chip-translucent);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  font-size: 18px;
+}
+
+/* CTA pair helper */
+.cta-row { display: flex; gap: var(--s-md); justify-content: center; flex-wrap: wrap; }
+
+/* ========================= Full-bleed tiles ====================
+   Alternate light/parchment ↔ dark. The color change IS the divider. */
+.tile {
+  width: 100%;
+  padding: var(--s-section) var(--s-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--s-lg);
+  border-radius: 0;            /* tiles are never rounded */
+}
+.tile > * { max-width: 720px; }
+.tile--light     { background: var(--canvas);   color: var(--ink); }
+.tile--parchment { background: var(--parchment); color: var(--ink); }
+.tile--dark      { background: var(--tile-1);   color: var(--on-dark); }
+.tile--dark-2    { background: var(--tile-2);   color: var(--on-dark); }
+.tile--dark-3    { background: var(--tile-3);   color: var(--on-dark); }
+.tile--dark a, .tile--dark-2 a, .tile--dark-3 a { color: var(--primary-on-dark); }
+
+/* Product render resting on a surface — the ONLY shadow in the system */
+.product-shadow { filter: drop-shadow(var(--product-shadow)); }
+
+/* Neutral placeholder for a product image (swap for real <img>) */
+.product-mock {
+  width: min(420px, 80%);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-lg);
+  background: var(--parchment);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 72px;
+  filter: drop-shadow(var(--product-shadow));
+}
+
+/* ===================== Navigation ============================== */
+.global-nav {
+  position: sticky; top: 0; z-index: 100;
+  height: 44px;
+  background: var(--black);
+  color: var(--on-dark);
+  display: flex; align-items: center; gap: 20px;
+  padding: 0 var(--s-lg);
+  font-size: 12px; font-weight: 400; letter-spacing: -0.12px;
+}
+.global-nav a { color: var(--on-dark); }
+.global-nav a:hover { text-decoration: none; opacity: 0.75; }
+.global-nav .spacer { flex: 1; }
+
+.sub-nav {
+  position: sticky; top: 44px; z-index: 90;
+  height: 52px;
+  background: rgba(245, 245, 247, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex; align-items: center;
+  padding: 0 var(--s-lg);
+  gap: var(--s-lg);
+}
+.sub-nav .brand { font-family: var(--font-text); font-size: 21px; font-weight: 600; letter-spacing: 0.231px; }
+.sub-nav .spacer { flex: 1; }
+.sub-nav .links { display: flex; gap: var(--s-lg); font-size: 14px; }
+.sub-nav .links a { color: var(--ink); }
+
+/* ===================== Cards & grids =========================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-lg);
+  max-width: 1440px; margin: 0 auto;
+  padding: var(--s-xxl) var(--s-lg);
+}
+.store-card {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: var(--s-lg);
+  display: flex; flex-direction: column; gap: var(--s-xs);
+  text-align: center;
+}
+.store-card .thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-sm);
+  background: var(--parchment);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+  margin-bottom: var(--s-xs);
+}
+.store-card .name  { font-size: 17px; font-weight: 600; letter-spacing: -0.374px; }
+.store-card .price { font-size: 17px; font-weight: 400; color: var(--ink-80); }
+
+/* Pill option chip (configurator) */
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s-xs);
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  padding: 12px 16px;
+  font-size: 14px; letter-spacing: -0.224px;
+  cursor: pointer;
+}
+.chip.selected { border: 2px solid var(--primary-focus); }
+
+/* ===================== Inputs ================================== */
+.search-input {
+  height: 44px;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--r-pill);
+  padding: 12px 20px;
+  font-family: var(--font-text); font-size: 17px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary-focus); }
+
+/* ===================== Footer ================================== */
+.footer {
+  background: var(--parchment);
+  color: var(--ink-80);
+  padding: 64px var(--s-lg);
+}
+.footer .cols {
+  max-width: 1440px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--s-xl);
+}
+.footer h4 { font-size: 14px; font-weight: 600; letter-spacing: -0.224px; margin-bottom: var(--s-xs); }
+.footer ul { list-style: none; }
+.footer ul li { line-height: 2.41; }          /* relaxed dense-link leading */
+.footer ul li a { font-size: 17px; color: var(--ink-80); }
+.footer .legal { max-width: 1440px; margin: var(--s-xl) auto 0; font-size: 12px; color: var(--ink-48); }
+
+/* ===================== Responsive ============================= */
+@media (max-width: 833px) {
+  .tile { padding: var(--s-xxl) var(--s-lg); }   /* 48px vertical on small */
+  .sub-nav .links { display: none; }             /* links move to tray */
+}
+@media (max-width: 640px) {
+  .t-hero { font-size: 34px; }
+  .t-display-lg { font-size: 30px; }
+}
+@media (max-width: 419px) {
+  .t-hero { font-size: 28px; }
+}
